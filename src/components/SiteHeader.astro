@@ -1,0 +1,35 @@
+---
+import { ArrowUpRight, Moon, Sun } from "@lucide/astro";
+---
+
+<header class="site-header" data-header>
+  <a class="brand" href="/" aria-label="irshad.quest home">
+    <span>irshad</span><strong>.quest</strong>
+  </a>
+  <nav class="nav-links" data-nav>
+    <a href="/#capabilities">Services</a>
+    <a href="/#work">Selected Work</a>
+    <a href="/#process">Process</a>
+    <a href="/#about">About</a>
+    <a class="nav-cta" href="mailto:hello@irshad.quest?subject=20-minute%20Diagnostic%20Call">
+      Book a Call
+      <ArrowUpRight size={15} stroke-width={2.1} />
+    </a>
+  </nav>
+  <div class="header-controls">
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+      <span></span>
+      <span></span>
+    </button>
+    <button
+      class="theme-toggle"
+      type="button"
+      aria-label="Switch to light mode"
+      aria-pressed="false"
+      data-theme-toggle
+    >
+      <Sun class="theme-icon theme-icon-sun" size={17} stroke-width={2.1} aria-hidden="true" />
+      <Moon class="theme-icon theme-icon-moon" size={17} stroke-width={2.1} aria-hidden="true" />
+    </button>
+  </div>
+</header>
