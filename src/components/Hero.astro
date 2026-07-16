@@ -1,0 +1,39 @@
+---
+import { ArrowUpRight, Monitor, Server, Workflow } from "@lucide/astro";
+---
+
+<section class="hero section-pad" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-hero-kicker>Web design, automation, and reliable systems</p>
+      <h1 data-hero-title>
+        <span class="hero-problem-line">A website stuck in the past.</span>
+        <span class="hero-problem-line">Boring manual workflows.</span>
+        <span class="hero-problem-line">Broken digital systems.</span>
+        <span class="hero-guide-line">Let me fix that for you.</span>
+      </h1>
+      <p class="lede" data-hero-copy>
+        When people can quickly understand what you do and trust the next step, your business has
+        room to grow. A clear website, practical automation, and reliable systems make that easier.
+      </p>
+      <div class="hero-actions" data-hero-actions>
+        <a class="button primary" href="mailto:hello@irshad.quest?subject=20-minute%20Diagnostic%20Call">
+          Book a 20-min Diagnostic Call
+          <ArrowUpRight size={17} />
+        </a>
+      </div>
+      <p class="hero-reassurance" data-hero-reassurance>No pressure. No sales pitch. Just a 20-minute diagnostic.</p>
+    </div>
+    <div class="hero-visual" data-hero-visual aria-label="Website delivery, workflow automation, and reliable systems">
+      <div class="visual-orbit visual-orbit-one" aria-hidden="true"></div>
+      <div class="visual-orbit visual-orbit-two" aria-hidden="true"></div>
+      <div class="visual-core">
+        <Monitor class="visual-icon visual-icon-monitor" size={76} stroke-width={1.35} aria-hidden="true" />
+        <Workflow class="visual-icon visual-icon-workflow" size={76} stroke-width={1.35} aria-hidden="true" />
+        <Server class="visual-icon visual-icon-server" size={76} stroke-width={1.35} aria-hidden="true" />
+      </div>
+      <p>Websites → Workflows → Systems</p>
+    </div>
+  </div>
+</section>

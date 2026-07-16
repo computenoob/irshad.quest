@@ -1,0 +1,33 @@
+---
+const steps = [
+  ["01", "Map the offer", "Clarify the audience, proof points, visitor action, and launch constraints."],
+  ["02", "Design the page", "Choose the content structure, visual direction, image role, and interaction level."],
+  ["03", "Build the site", "Implement the static pages, project routes, responsive states, and focused motion."],
+  ["04", "Verify states", "Check mobile fit, links, console health, overflow, reduced motion, and asset loading."],
+  ["05", "Prepare launch", "Package the output and publish only after QA and the final file list are approved."],
+];
+---
+
+<section class="process section-pad" id="process">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Process / Proof</p>
+      <h2>A simple path from proof to publish.</h2>
+      <p>
+        The process is intentionally small enough for a first version, but strict enough that the
+        final site has been looked at like a product rather than a static poster.
+      </p>
+    </div>
+    <div class="process-list">
+      {
+        steps.map(([number, title, copy]) => (
+          <article class="process-step" data-animate>
+            <span>{number}</span>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

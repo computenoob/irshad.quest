@@ -1,0 +1,56 @@
+---
+import { Globe, ServerCog, Workflow } from "@lucide/astro";
+
+const capabilities = [
+  {
+    icon: Globe,
+    kicker: "01 / Web Design/Build",
+    title: "Give your business a website worth visiting.",
+    copy:
+      "Clear, credible websites that explain the offer, make the next step obvious, and hold up on the devices your visitors use.",
+    featured: true,
+  },
+  {
+    icon: Workflow,
+    kicker: "02 / Workflow Automation",
+    title: "Make repetitive work disappear.",
+    copy:
+      "Practical automations that route, classify, alert, and reduce the manual checking that quietly eats into a working day.",
+  },
+  {
+    icon: ServerCog,
+    kicker: "03 / Systems & Infrastructure",
+    title: "Fix the cause, not the symptom.",
+    copy:
+      "Hosting, DNS, networks, hardware, and software diagnosed as one connected system — then fixed properly, not patched over.",
+  },
+];
+---
+
+<section class="capabilities services-story section-pad" id="capabilities" data-services-story>
+  <div class="container services-frame">
+    <div class="section-heading">
+      <p class="eyebrow">Services</p>
+      <h2>Three ways to make the digital side of your business work better.</h2>
+      <p>
+        Start with the website people see. Then strengthen the workflows and systems that keep the
+        business moving behind it.
+      </p>
+    </div>
+
+    <div class="capability-grid services-stage" data-services-stage>
+      {
+        capabilities.map(({ icon: Icon, kicker, title, copy, featured }) => (
+          <article class:list={["capability-card", "service-stage-card", featured && "featured"]} data-service-card data-animate>
+            <div class="capability-topline">
+              <span>{kicker}</span>
+              <div class="icon-mark"><Icon size={22} stroke-width={1.9} /></div>
+            </div>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

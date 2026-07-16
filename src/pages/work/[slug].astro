@@ -1,0 +1,81 @@
+---
+import { ArrowLeft, ExternalLink, Mail } from "@lucide/astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { workItems } from "../../data/work";
+
+export function getStaticPaths() {
+  return workItems.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+---
+
+<BaseLayout
+  title={`${item.name} Project | irshad.quest`}
+  description={item.summary}
+  image={item.previewImage}
+>
+  <SiteHeader />
+  <main class="case-study">
+    <section class="section-pad case-hero">
+      <div class="container case-hero-grid">
+        <div>
+          <a class="back-link" href="/work/">
+            <ArrowLeft size={16} />
+            All work
+          </a>
+          <p class="eyebrow">{item.industry}</p>
+          <h1>{item.headline}</h1>
+          <p class="lede">{item.summary}</p>
+          <div class="hero-actions">
+            <a class="button primary" href={item.demoUrl}>
+              Open Demo
+              <ExternalLink size={17} />
+            </a>
+            <a class="button ghost" href="mailto:hello@irshad.quest">
+              Start Similar Project
+              <Mail size={17} />
+            </a>
+          </div>
+        </div>
+        <div class="case-preview" data-animate>
+          <img src={item.previewImage} alt={`${item.name} website preview`} />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad case-body">
+      <div class="container case-layout">
+        <div class="case-content">
+          <article data-animate>
+            <h2>Problem / Opportunity</h2>
+            <p>{item.problem}</p>
+          </article>
+          <article data-animate>
+            <h2>Design Direction</h2>
+            <p>{item.direction}</p>
+          </article>
+          <article data-animate>
+            <h2>Outcome</h2>
+            <p>{item.outcome}</p>
+          </article>
+          <article data-animate>
+            <h2>Project Highlights</h2>
+            <ul>
+              {item.proof.map((note) => <li>{note}</li>)}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+  <script>
+    import "../../scripts/site-motion.js";
+  </script>
+</BaseLayout>

@@ -1,0 +1,90 @@
+---
+import { ArrowUpRight, ExternalLink } from "@lucide/astro";
+import { workItems } from "../data/work";
+---
+
+<section class="selected-work section-pad" id="work">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Selected work</p>
+      <h2>Proof of the way I solve problems.</h2>
+      <p>
+        These are practical examples, not inflated promises: a working automation, experience
+        built in high-stakes environments, and websites designed to move a visitor toward action.
+      </p>
+    </div>
+
+    <div class="case-showcase-list">
+      <article class="case-showcase featured-case" data-animate>
+        <div class="case-showcase-label">01 / Workflow automation</div>
+        <div class="case-showcase-content">
+          <p class="case-subtitle">One automated workflow. Built to adapt to any business process.</p>
+          <h3>Smart Email Automation</h3>
+          <p>
+            Multiple inboxes, constant checking, and messages buried under noise create a daily
+            drag on a business. This working proof-of-concept classifies incoming email, sends
+            urgent Telegram alerts, bundles everything else into one daily digest, and filters
+            noise quietly in the background.
+          </p>
+          <ul class="case-feature-list">
+            <li>Real-time urgent alerts and automated daily digests.</li>
+            <li>Rule-based filtering for newsletters, receipts, and spam.</li>
+            <li>Built in n8n with Gmail app-password authentication; actively triaging real messages.</li>
+          </ul>
+          <a class="text-link" href="mailto:hello@irshad.quest?subject=Similar%20Automation%20Project">
+            Start a Similar Project <ArrowUpRight size={16} />
+          </a>
+        </div>
+      </article>
+
+      <article class="case-showcase" data-animate>
+        <div class="case-showcase-label">02 / Systems & infrastructure</div>
+        <div class="case-showcase-content">
+          <p class="case-subtitle">Fixed before it breaks, not patched after.</p>
+          <h3>Root-cause systems support</h3>
+          <p>
+            A slow server, unreliable network, or broken configuration is rarely an isolated
+            problem. Systems are diagnosed as a connected chain so the actual cause is resolved —
+            not simply moved somewhere else to fail again later.
+          </p>
+          <ul class="case-feature-list">
+            <li>VPS and cloud hosting setup, configuration, and deployment.</li>
+            <li>Hardware, software, network, and performance troubleshooting.</li>
+            <li>Large-scale industrial experience applied with a test-and-verify standard.</li>
+          </ul>
+          <a class="text-link" href="mailto:hello@irshad.quest?subject=20-minute%20Diagnostic%20Call">
+            Book a 20-min Diagnostic Call <ArrowUpRight size={16} />
+          </a>
+        </div>
+      </article>
+
+      <article class="case-showcase web-case" data-animate>
+        <div class="case-showcase-label">03 / Web design & build</div>
+        <div class="case-showcase-content">
+          <p class="case-subtitle">Demonstrated capability, built for a clear next step.</p>
+          <h3>Two website concepts, built to be experienced.</h3>
+          <p>
+            Aurum Atelier and Seri Wellness Studio are self-initiated concept builds — not client
+            case studies. They demonstrate how a small business can present a distinctive offer,
+            build trust, and give visitors a simple path to inquire or book.
+          </p>
+          <div class="demo-proof-grid">
+            {workItems.map((item) => (
+              <article class="demo-proof">
+                <img src={item.previewImage} alt={`${item.name} concept website preview`} loading="lazy" />
+                <div>
+                  <h4>{item.name}</h4>
+                  <p>{item.industry}</p>
+                  <div class="card-actions">
+                    <a class="text-link" href={item.caseStudyUrl}>View Project <ArrowUpRight size={15} /></a>
+                    <a class="text-link muted" href={item.demoUrl}>Open Demo <ExternalLink size={15} /></a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

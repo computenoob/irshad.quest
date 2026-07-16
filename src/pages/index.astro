@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import WorkSection from "../components/WorkSection.astro";
+import CapabilitiesSection from "../components/CapabilitiesSection.astro";
+import AboutSection from "../components/AboutSection.astro";
+import ProcessSection from "../components/ProcessSection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+
+<BaseLayout
+  title="irshad.quest | Systems, automation, and websites"
+  description="Practical systems, workflow automation, and websites built to solve real business problems."
+>
+  <SiteHeader />
+  <main>
+    <Hero />
+    <CapabilitiesSection />
+    <WorkSection />
+    <ProcessSection />
+    <AboutSection />
+    <ContactSection />
+  </main>
+  <SiteFooter />
+  <script>
+    import "../scripts/site-motion.js";
+  </script>
+</BaseLayout>
